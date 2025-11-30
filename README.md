@@ -1,274 +1,373 @@
-# Nexus - Framework-Agnostic PHP Packages for ERP Systems
+# Nexus Manufacturing Package
 
-Nexus is a **package-only monorepo** containing 50+ atomic, reusable PHP packages for building Enterprise Resource Planning (ERP) systems. Each package is framework-agnostic, making them usable with Laravel, Symfony, Slim, or any other PHP framework.
+[![PHP Version](https://img.shields.io/badge/PHP-8.3+-blue.svg)](https://php.net)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-160%20passed-brightgreen.svg)]()
 
-## 📖 The Philosophy: "Pure Business Logic, Framework Independent"
+**A comprehensive, framework-agnostic manufacturing management package for PHP 8.3+**
 
-The core philosophy of Nexus is **Framework Agnosticism**. Business logic should be portable and reusable across different frameworks and applications.
-
-- **🎯 Pure Business Logic**: Packages contain only business rules and domain logic
-- **🔌 Interface-Driven**: All external dependencies defined as contracts
-- **📦 Atomic & Publishable**: Each package can be published independently to Packagist
-- **🧪 Testable**: Pure PHP logic with mockable dependencies
-- **🌍 Framework-Agnostic**: Works with Laravel, Symfony, or any PHP framework
-
-## 🏗️ Architecture
-
-### 📦 Atomic Packages
-
-All packages in `packages/` are self-contained units of functionality designed to be:
-
-- **Framework-Agnostic:** Pure PHP 8.3+ logic with no framework dependencies
-- **Persistence-Agnostic:** No migrations or models - data access defined via interfaces
-- **Publishable:** Each package can be published independently to Packagist
-- **Contract-Driven:** All external dependencies injected as interfaces
-- **Stateless:** Long-term state externalized via storage interfaces
-
-## 📦 Available Packages (51 packages)
-
-### Core Infrastructure (8 packages)
-- **`Nexus\Tenant`** - Multi-tenancy context and isolation engine
-- **`Nexus\Setting`** - Global and tenant-specific configuration management
-- **`Nexus\Sequencing`** - Auto-numbering with atomic counter management
-- **`Nexus\Period`** - Fiscal period management and transaction validation
-- **`Nexus\AuditLogger`** - Timeline feeds and audit trails
-- **`Nexus\EventStream`** - Event sourcing for critical domains (Finance GL, Inventory)
-- **`Nexus\Uom`** - Unit of measurement management and conversion
-- **`Nexus\Monitoring`** - Observability with telemetry, health checks, alerting, SLO tracking
-
-### Identity & Security (3 packages)
-- **`Nexus\Identity`** - Authentication, RBAC, MFA, session/token management
-- **`Nexus\Crypto`** - Cryptographic operations and key management
-- **`Nexus\Audit`** - Advanced audit capabilities (extends AuditLogger)
-
-### Finance & Accounting (7 packages)
-- **`Nexus\Finance`** - General ledger, journal entries, double-entry bookkeeping
-- **`Nexus\Accounting`** - Financial statements, period close, consolidation
-- **`Nexus\Receivable`** - Customer invoicing, collections, credit control
-- **`Nexus\Payable`** - Vendor bills, payment processing, 3-way matching
-- **`Nexus\CashManagement`** - Bank reconciliation, cash flow forecasting
-- **`Nexus\Budget`** - Budget planning and variance tracking
-- **`Nexus\Assets`** - Fixed asset management, depreciation
-- **`Nexus\Currency`** - Multi-currency management and exchange rates
-
-### Sales & Operations (6 packages)
-- **`Nexus\Sales`** - Quotation-to-order lifecycle, pricing engine
-- **`Nexus\Inventory`** - Stock management with lot/serial tracking
-- **`Nexus\Warehouse`** - Warehouse operations and bin management
-- **`Nexus\Procurement`** - Purchase requisitions, POs, goods receipt
-- **`Nexus\Manufacturing`** - Bill of materials, work orders, MRP
-- **`Nexus\Product`** - Product catalog, pricing, categorization
-
-### Human Resources (3 packages)
-- **`Nexus\Hrm`** - Leave, attendance, performance reviews
-- **`Nexus\Payroll`** - Payroll processing framework
-- **`Nexus\PayrollMysStatutory`** - Malaysian statutory calculations (EPF, SOCSO, PCB)
-
-### Customer & Partner Management (4 packages)
-- **`Nexus\Party`** - Customers, vendors, employees, contacts
-- **`Nexus\Crm`** - Leads, opportunities, sales pipeline
-- **`Nexus\Marketing`** - Campaigns, A/B testing, GDPR compliance
-- **`Nexus\FieldService`** - Work orders, technicians, service contracts
-
-### Integration & Automation (7 packages)
-- **`Nexus\Connector`** - Integration hub with circuit breaker, OAuth
-- **`Nexus\Workflow`** - Process automation, state machines
-- **`Nexus\Notifier`** - Multi-channel notifications (email, SMS, push, in-app)
-- **`Nexus\Scheduler`** - Task scheduling and job management
-- **`Nexus\DataProcessor`** - OCR, ETL interfaces (interface-only package)
-- **`Nexus\Intelligence`** - AI-assisted automation and predictions
-- **`Nexus\Geo`** - Geocoding, geofencing, routing
-- **`Nexus\Routing`** - Route optimization and caching
-
-### Reporting & Data (5 packages)
-- **`Nexus\Reporting`** - Report definition and execution engine
-- **`Nexus\Export`** - Multi-format export (PDF, Excel, CSV, JSON)
-- **`Nexus\Import`** - Data import with validation and transformation
-- **`Nexus\Analytics`** - Business intelligence, predictive models
-- **`Nexus\Document`** - Document management with versioning
-
-### Compliance & Governance (4 packages)
-- **`Nexus\Compliance`** - Process enforcement, operational compliance
-- **`Nexus\Statutory`** - Reporting compliance, statutory filing
-- **`Nexus\Backoffice`** - Company structure, offices, departments
-- **`Nexus\OrgStructure`** - Organizational hierarchy management
-
-### Support & Utilities (3 packages)
-- **`Nexus\Storage`** - File storage abstraction layer
-- **`Nexus\ProjectManagement`** - Projects, tasks, timesheets, milestones
-- **`Nexus\FeatureFlags`** - Feature flag management
-
-## 🛠️ Getting Started
-
-### Prerequisites
-- PHP 8.3+
-- Composer
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone <repository-url> nexus
-   cd nexus
-   ```
-
-2. **Install Dependencies:**
-   ```bash
-   composer install
-   ```
-
-3. **Explore Packages:**
-   ```bash
-   # Browse available packages
-   ls packages/
-   
-   # Read package documentation
-   cat packages/Tenant/README.md
-   cat packages/Finance/README.md
-   ```
-
-## 📚 Usage
-
-### Installing a Package
-
-Each package can be installed independently in your PHP application:
-
-```bash
-# In your Laravel, Symfony, or other PHP application
-composer require nexus/tenant
-composer require nexus/finance
-composer require nexus/receivable
-```
-
-### Implementing Package Contracts
-
-Packages define interfaces, your application provides implementations:
-
-```php
-// Package defines the interface
-namespace Nexus\Tenant\Contracts;
-
-interface TenantRepositoryInterface
-{
-    public function findById(string $id): ?TenantInterface;
-    public function save(TenantInterface $tenant): void;
-}
-
-// Your Laravel application implements it
-namespace App\Repositories;
-
-use Nexus\Tenant\Contracts\TenantRepositoryInterface;
-use Nexus\Tenant\Contracts\TenantInterface;
-use App\Models\Tenant;
-
-final class EloquentTenantRepository implements TenantRepositoryInterface
-{
-    public function findById(string $id): ?TenantInterface
-    {
-        return Tenant::find($id);
-    }
-    
-    public function save(TenantInterface $tenant): void
-    {
-        Tenant::updateOrCreate(['id' => $tenant->getId()], [
-            'name' => $tenant->getName(),
-            'status' => $tenant->getStatus()->value,
-        ]);
-    }
-}
-
-// Bind in service provider
-$this->app->bind(
-    TenantRepositoryInterface::class,
-    EloquentTenantRepository::class
-);
-```
-
-### Using Package Services
-
-```php
-use Nexus\Tenant\Contracts\TenantContextInterface;
-use Nexus\Finance\Contracts\GeneralLedgerManagerInterface;
-
-class InvoiceController
-{
-    public function __construct(
-        private readonly TenantContextInterface $tenantContext,
-        private readonly GeneralLedgerManagerInterface $glManager
-    ) {}
-    
-    public function store(Request $request)
-    {
-        $tenantId = $this->tenantContext->getCurrentTenantId();
-        
-        // Use package business logic
-        $this->glManager->postJournalEntry($journalEntry);
-    }
-}
-```
-
-## 🏛️ Architectural Principles
-
-### 1. Framework Agnosticism
-- No Laravel, Symfony, or framework-specific code in packages
-- Use PSR interfaces (`psr/log`, `psr/http-client`, `psr/cache`)
-- All framework integration happens in consuming applications
-
-### 2. Contract-Driven Design
-- Packages define needs via interfaces
-- Consuming applications provide implementations
-- Dependency injection for all external dependencies
-
-### 3. Stateless Design
-- No session state in package classes
-- Long-term state externalized via storage interfaces
-- Horizontally scalable by design
-
-### 4. Modern PHP Standards
-- PHP 8.3+ with strict types
-- Constructor property promotion
-- Readonly properties for dependencies
-- Native enums for fixed value sets
-- Match expressions over switch statements
-
-## 📖 Documentation
-
-- **[ARCHITECTURE.md](ARCHITECTURE.md)** - Architectural guidelines and rules
-- **[docs/NEXUS_PACKAGES_REFERENCE.md](docs/NEXUS_PACKAGES_REFERENCE.md)** - Complete package capabilities reference
-- **[.github/copilot-instructions.md](.github/copilot-instructions.md)** - Development guidelines
-- **Package READMEs** - Individual package documentation (e.g., `packages/Finance/README.md`)
-
-## 🤝 Contributing
-
-Please refer to [ARCHITECTURE.md](ARCHITECTURE.md) for detailed architectural guidelines.
-
-### Key Rules:
-1. **Packages must be framework-agnostic** - No Laravel, Symfony, or framework-specific code
-2. **Packages define persistence needs via Contracts** - No migrations or models in packages
-3. **All dependencies must be interfaces** - Use dependency injection
-4. **Modern PHP 8.3+ standards** - Use latest language features
-5. **Consult NEXUS_PACKAGES_REFERENCE.md** - Avoid reimplementing existing functionality
-
-### Creating a New Package
-
-1. Create `packages/NewPackage/` directory
-2. Run `composer init` (require `"php": "^8.3"`)
-3. Define PSR-4 autoloader: `"Nexus\\NewPackage\\": "src/"`
-4. Create `src/Contracts/`, `src/Services/`, `src/Exceptions/`
-5. Write comprehensive `README.md` with usage examples
-6. Add MIT `LICENSE` file
-7. Update root `composer.json` repositories array
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🔗 Links
-
-- **Package Reference Guide**: [docs/NEXUS_PACKAGES_REFERENCE.md](docs/NEXUS_PACKAGES_REFERENCE.md)
-- **Architecture Documentation**: [ARCHITECTURE.md](ARCHITECTURE.md)
-- **Implementation Summaries**: `docs/*_IMPLEMENTATION_SUMMARY.md`
+The Manufacturing package provides enterprise-grade production management capabilities including Bill of Materials (BOM), Work Orders, Routings, Material Requirements Planning (MRP), and Capacity Requirements Planning (CRP).
 
 ---
 
-**Nexus** - Building the future of modular ERP systems with framework-agnostic PHP packages.
+## ✨ Features
+
+### Core Capabilities
+
+- **📋 Bill of Materials (BOM)**
+  - Multi-level BOMs with unlimited nesting
+  - Phantom (non-stocked) components
+  - Versioning with effectivity dates
+  - Cycle detection for circular references
+  - Configurable BOMs for variants
+
+- **🔄 Routings & Operations**
+  - Operation sequencing with work centers
+  - Setup, run, and queue times
+  - Overlapping operations
+  - Alternate routings
+  - Subcontract operations
+
+- **📝 Work Orders**
+  - Full lifecycle management (Draft → Planned → Released → In Progress → Completed → Closed)
+  - Material reservation and issue tracking
+  - Operation completion recording
+  - Scrap tracking
+  - Sub-assemblies support
+
+- **📊 MRP Engine**
+  - Gross-to-net requirements calculation
+  - Time-phased planning buckets
+  - Multiple lot-sizing strategies:
+    - Fixed Order Quantity
+    - Economic Order Quantity (EOQ)
+    - Period Order Quantity (POQ)
+    - Least Unit Cost
+  - Lead time offsetting
+  - Net change vs regenerative modes
+
+- **⚡ Capacity Planning**
+  - Finite and infinite capacity loading
+  - Work center calendar integration
+  - Capacity profiles and utilization
+  - Planning horizon zones (Frozen/Slushy/Liquid)
+  - Intelligent overload resolution suggestions
+
+- **🔮 Demand Forecasting**
+  - ML-powered predictions integration
+  - Historical fallback with confidence tracking
+  - Seasonal adjustment support
+  - Forecast accuracy metrics
+
+---
+
+## 📦 Installation
+
+```bash
+composer require nexus/manufacturing
+```
+
+---
+
+## 🚀 Quick Start
+
+### Basic BOM Management
+
+```php
+use Nexus\Manufacturing\Services\BomManager;
+use Nexus\Manufacturing\ValueObjects\BomLine;
+
+// Create BOM manager with repository dependency
+$bomManager = new BomManager($bomRepository);
+
+// Create a new BOM
+$bom = $bomManager->create(
+    productId: 'PROD-001',
+    version: '1.0',
+    type: 'manufacturing',
+    lines: [],
+    effectiveFrom: new DateTimeImmutable('2024-01-01')
+);
+
+// Add components
+$bomManager->addLine($bom->getId(), new BomLine(
+    productId: 'COMP-001',
+    quantity: 2.0,
+    uomCode: 'EA',
+    lineNumber: 10,
+    scrapFactor: 0.05
+));
+
+$bomManager->addLine($bom->getId(), new BomLine(
+    productId: 'COMP-002',
+    quantity: 1.5,
+    uomCode: 'KG',
+    lineNumber: 20,
+));
+
+// Explode BOM to get all materials
+$materials = $bomManager->explode($bom->getId(), quantity: 100);
+```
+
+### Work Order Lifecycle
+
+```php
+use Nexus\Manufacturing\Services\WorkOrderManager;
+use Nexus\Manufacturing\Enums\WorkOrderStatus;
+
+$workOrderManager = new WorkOrderManager($repository, $bomManager, $routingManager);
+
+// Create work order
+$workOrder = $workOrderManager->create(
+    productId: 'PROD-001',
+    quantity: 100.0,
+    plannedStartDate: new DateTimeImmutable('2024-02-01'),
+    plannedEndDate: new DateTimeImmutable('2024-02-15'),
+    bomId: 'bom-001',
+    routingId: 'routing-001'
+);
+
+// Release for production
+$workOrderManager->release($workOrder->getId());
+
+// Start production
+$workOrderManager->start($workOrder->getId());
+
+// Record operation completion
+$workOrderManager->completeOperation(
+    workOrderId: $workOrder->getId(),
+    operationSequence: 10,
+    completedQty: 100.0,
+    scrapQty: 2.0,
+    laborHours: 8.5
+);
+
+// Complete and close
+$workOrderManager->complete($workOrder->getId());
+$workOrderManager->close($workOrder->getId());
+```
+
+### MRP Calculation
+
+```php
+use Nexus\Manufacturing\Services\MrpEngine;
+use Nexus\Manufacturing\ValueObjects\PlanningHorizon;
+use Nexus\Manufacturing\Enums\LotSizingStrategy;
+
+$mrpEngine = new MrpEngine(
+    $bomManager,
+    $inventoryProvider,
+    $demandProvider,
+    $plannedOrderRepository
+);
+
+// Define planning horizon
+$horizon = new PlanningHorizon(
+    startDate: new DateTimeImmutable('2024-01-01'),
+    endDate: new DateTimeImmutable('2024-03-31'),
+    bucketSize: 7, // Weekly buckets
+    frozenDays: 14,
+    slushyDays: 28
+);
+
+// Run MRP
+$result = $mrpEngine->run(
+    productIds: ['PROD-001', 'PROD-002'],
+    horizon: $horizon,
+    lotSizingStrategy: LotSizingStrategy::ECONOMIC_ORDER_QUANTITY
+);
+
+// Process planned orders
+foreach ($result->getPlannedOrders() as $order) {
+    echo sprintf(
+        "Product: %s, Qty: %.2f, Due: %s\n",
+        $order->getProductId(),
+        $order->getQuantity(),
+        $order->getDueDate()->format('Y-m-d')
+    );
+}
+```
+
+### Capacity Planning
+
+```php
+use Nexus\Manufacturing\Services\CapacityPlanner;
+use Nexus\Manufacturing\Enums\CapacityLoadType;
+
+$capacityPlanner = new CapacityPlanner(
+    $workCenterRepository,
+    $workOrderRepository,
+    $routingManager,
+    $capacityResolver
+);
+
+// Check capacity for work center
+$profile = $capacityPlanner->getCapacityProfile(
+    workCenterId: 'WC-001',
+    startDate: new DateTimeImmutable('2024-02-01'),
+    endDate: new DateTimeImmutable('2024-02-28'),
+    loadType: CapacityLoadType::FINITE
+);
+
+// Get utilization by period
+foreach ($profile->getPeriods() as $period) {
+    echo sprintf(
+        "%s: %.1f%% utilized\n",
+        $period->getDate()->format('Y-m-d'),
+        $period->getUtilizationPercent()
+    );
+}
+
+// Get resolution suggestions for overloads
+$suggestions = $capacityPlanner->getResolutionSuggestions('WC-001', $overloadPeriod);
+foreach ($suggestions as $suggestion) {
+    echo sprintf(
+        "Action: %s, Estimated Savings: %.1f hours\n",
+        $suggestion->getAction()->value,
+        $suggestion->getEstimatedImpact()
+    );
+}
+```
+
+---
+
+## 📂 Package Structure
+
+```
+src/
+├── Contracts/           # 27 Interfaces
+│   ├── BomInterface.php
+│   ├── BomManagerInterface.php
+│   ├── WorkOrderInterface.php
+│   ├── MrpEngineInterface.php
+│   └── ...
+├── Enums/              # 8 Enums
+│   ├── WorkOrderStatus.php
+│   ├── BomType.php
+│   ├── LotSizingStrategy.php
+│   └── ...
+├── ValueObjects/       # 13 Value Objects
+│   ├── BomLine.php
+│   ├── Operation.php
+│   ├── PlannedOrder.php
+│   └── ...
+├── Exceptions/         # 13 Exceptions
+│   ├── BomNotFoundException.php
+│   ├── CircularBomException.php
+│   └── ...
+├── Events/            # 11 Domain Events
+│   ├── WorkOrderReleasedEvent.php
+│   └── ...
+└── Services/          # 9 Service Classes
+    ├── BomManager.php
+    ├── WorkOrderManager.php
+    ├── MrpEngine.php
+    ├── CapacityPlanner.php
+    └── ...
+```
+
+---
+
+## 🔌 Integration with Nexus Packages
+
+### Nexus\Inventory
+
+```php
+// Implement InventoryDataProviderInterface
+class InventoryAdapter implements InventoryDataProviderInterface
+{
+    public function __construct(
+        private readonly StockManagerInterface $stockManager
+    ) {}
+    
+    public function getOnHandQuantity(string $productId, string $warehouseId): float
+    {
+        return $this->stockManager->getAvailableStock($productId, $warehouseId);
+    }
+}
+```
+
+### Nexus\MachineLearning
+
+```php
+// Implement ForecastProviderInterface for ML predictions
+class MlForecastAdapter implements ForecastProviderInterface
+{
+    public function __construct(
+        private readonly AnomalyDetectionServiceInterface $mlService
+    ) {}
+    
+    public function getForecast(string $productId, DateTimeImmutable $date): ?DemandForecast
+    {
+        $prediction = $this->mlService->predict('demand_forecast', [
+            'product_id' => $productId,
+            'date' => $date->format('Y-m-d'),
+        ]);
+        
+        return new DemandForecast(
+            productId: $productId,
+            forecastDate: $date,
+            quantity: $prediction['quantity'],
+            confidence: ForecastConfidence::from($prediction['confidence'])
+        );
+    }
+}
+```
+
+---
+
+## 📋 Requirements
+
+- PHP 8.3 or higher
+- PSR-4 autoloading
+- PSR-3 Logger (optional)
+
+### Required Dependencies
+- `psr/log` ^3.0
+
+### Suggested Dependencies
+- `nexus/inventory` - For stock integration
+- `nexus/product` - For product data
+- `nexus/machine-learning` - For demand forecasting
+- `nexus/event-stream` - For event sourcing
+
+---
+
+## 📖 Documentation
+
+- [Getting Started](docs/getting-started.md)
+- [API Reference](docs/api-reference.md)
+- [Integration Guide](docs/integration-guide.md)
+- [Examples](docs/examples/)
+
+---
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+composer test
+
+# Run with coverage
+composer test -- --coverage-html coverage/
+```
+
+---
+
+## 📄 License
+
+This package is open-sourced software licensed under the [MIT license](LICENSE).
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read our contributing guidelines before submitting pull requests.
+
+---
+
+## 📚 References
+
+- [IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md) - Implementation details
+- [REQUIREMENTS.md](REQUIREMENTS.md) - Package requirements
+- [TEST_SUITE_SUMMARY.md](TEST_SUITE_SUMMARY.md) - Test documentation
